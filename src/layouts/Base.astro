@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+
+interface Props { titulo: string; descricao: string }
+const { titulo, descricao } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = new URL(Astro.url.pathname, Astro.site);
+const dadosEstruturados = {
+  '@context': 'https://schema.org',
+  '@type': 'AccountingService',
+  name: 'Contabilidade Exemplo',
+  description: descricao,
+  url: url.href,
+  areaServed: 'BR',
+  priceRange: 'R$ 89 – R$ 449',
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={url.href} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <meta name="theme-color" content="#115c40" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={url.href} />
+    <script type="application/ld+json" set:html={JSON.stringify(dadosEstruturados)} />
+  </head>
+  <body class="bg-white text-slate-800 antialiased">
+    <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2">Pular para o conteúdo</a>
+    <slot />
+  </body>
+</html>

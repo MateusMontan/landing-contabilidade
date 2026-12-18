@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --color-marca-50: #eef7f3;
+  --color-marca-100: #d5ece1;
+  --color-marca-600: #17714f;
+  --color-marca-700: #115c40;
+  --color-marca-900: #0b3626;
+  --color-destaque: #f5b83d;
+  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+section[id] { scroll-margin-top: 5rem; }
+
+.periodo { color: var(--color-slate-600); }
+.periodo[aria-pressed="true"] { background: white; color: var(--color-marca-900); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+.anual .obs-anual { visibility: visible; }
+[aria-invalid="true"] { border-color: var(--color-red-600); }
