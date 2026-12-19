@@ -8,6 +8,11 @@ Projeto de portfólio: a empresa ("Contabilidade Exemplo"), os preços e os cont
 
 ![Página](prints/pagina-inteira.png)
 
+## Proposta e documentação
+
+- [Slide de proposta (PDF)](propostas/slide-proposta.pdf): resumo de uma página para apresentar ao cliente.
+- [Documento "como funciona" (PDF)](propostas/documento-como-funciona.pdf): explicação detalhada do que o projeto faz, como funciona e o que o cliente precisa fornecer.
+
 ## O que tem na página
 
 - **Seções que respondem às dúvidas de quem compra:** o que o escritório faz, como funciona, planos com preço fechado, dúvidas frequentes e contato.
