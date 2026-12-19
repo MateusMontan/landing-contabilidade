@@ -20,3 +20,44 @@ export function validarContato(nome: string, whatsapp: string): Record<string, s
   if (!/^[1-9]{2}9\d{8}$/.test(digitos)) erros.whatsapp = 'Informe um celular com DDD, por exemplo (31) 99999-9999.';
   return erros;
 }
+
+// ---- Preços ----
+export const DESCONTO_ANUAL_PERCENTUAL = 15;
+
+/** Mensalidade no plano anual, arredondada para o real mais próximo. */
+export function precoAnual(mensal: number): number {
+  return Math.round((mensal * (100 - DESCONTO_ANUAL_PERCENTUAL)) / 100);
+}
+
+/** Quanto se economiza por ano pagando o plano anual (diferença mensal × 12). */
+export function economiaAnual(mensal: number): number {
+  return (mensal - precoAnual(mensal)) * 12;
+}
+
+/** Total cobrado por ano no plano anual. */
+export function totalAnual(mensal: number): number {
+  return precoAnual(mensal) * 12;
+}
+
+export function reais(valor: number): string {
+  return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+}
+
+// ---- Mensagem do WhatsApp ----
+export interface DadosContato {
+  nome: string;
+  empresa: string;
+  plano: string;
+  mensagem: string;
+}
+
+/** Monta o texto da mensagem. Sem nome, mostra um lembrete no lugar. */
+export function montarMensagem({ nome, empresa, plano, mensagem }: DadosContato): string {
+  const observacao = mensagem.trim();
+  return [
+    `Olá! Meu nome é ${nome.trim() || '(seu nome)'} e quero uma proposta de contabilidade.`,
+    `Empresa: ${empresa}`,
+    `Plano de interesse: ${plano}`,
+    observacao && `Mensagem: ${observacao}`,
+  ].filter(Boolean).join('\n');
+}

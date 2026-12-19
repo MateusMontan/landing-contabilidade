@@ -1,3 +1,5 @@
+@import "@fontsource-variable/manrope/wght.css";
+@import "@fontsource-variable/instrument-sans/wght.css";
 @import "tailwindcss";
 
 @theme {
@@ -7,14 +9,48 @@
   --color-marca-700: #115c40;
   --color-marca-900: #0b3626;
   --color-destaque: #f5b83d;
-  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Instrument Sans Variable", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Manrope Variable", "Instrument Sans Variable", "Segoe UI", system-ui, sans-serif;
+}
+
+@layer base {
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.025em; }
+  :focus-visible { outline: 3px solid var(--color-marca-600); outline-offset: 3px; border-radius: 4px; }
+  .escuro :focus-visible { outline-color: var(--color-destaque); }
 }
 
 html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 section[id] { scroll-margin-top: 5rem; }
 
-.periodo { color: var(--color-slate-600); }
-.periodo[aria-pressed="true"] { background: white; color: var(--color-marca-900); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
-.anual .obs-anual { visibility: visible; }
-[aria-invalid="true"] { border-color: var(--color-red-600); }
+/* Mensal / anual */
+.periodo { color: var(--color-slate-700); min-height: 2.75rem; }
+.periodo[aria-pressed="true"] { background: white; color: var(--color-marca-900); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
+.plano:not(.anual) .so-anual { display: none; }
+.plano .so-mensal { display: block; }
+.plano.anual .so-mensal { display: none; }
+
+/* Plano indicado pela recomendação */
+.plano .selo-indicado { display: none; }
+.plano.indicado { box-shadow: 0 0 0 4px var(--color-destaque), 0 12px 30px -12px rgb(11 54 38 / 0.45); transform: translateY(-4px); }
+.plano.indicado .selo-indicado { display: inline-flex; }
+
+/* Passos ligados por uma linha */
+.trilha > li { position: relative; padding: 0 0 2.5rem 4rem; }
+.trilha > li:last-child { padding-bottom: 0; }
+.trilha > li::before { content: ""; position: absolute; left: 1.4375rem; top: 3.25rem; bottom: 0.25rem; width: 2px; background: var(--color-marca-600); opacity: 0.35; }
+.trilha > li:last-child::before { display: none; }
+.trilha .numero { position: absolute; left: 0; top: 0; }
+@media (min-width: 768px) {
+  .trilha { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2rem; }
+  .trilha > li { padding: 4rem 0 0; }
+  .trilha > li::before { left: 3.5rem; right: auto; top: 1.4375rem; bottom: auto; width: calc(100% - 2rem); height: 2px; }
+  .trilha .numero { left: 0; top: 0; }
+}
+
+/* Campos */
+[aria-invalid="true"] { border-color: var(--color-red-700); box-shadow: 0 0 0 1px var(--color-red-700); }
+.campo { border: 1px solid var(--color-slate-400); border-radius: 0.5rem; background: white; padding: 0.625rem 0.75rem; font-size: 1rem; min-height: 2.75rem; }
+
+/* Prévia do WhatsApp */
+.previa-enviada { box-shadow: 0 0 0 4px var(--color-destaque); }
